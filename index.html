@@ -1,0 +1,153 @@
+!DOCTYPE html
+html lang=pt-BR
+head
+meta charset=UTF-8 
+meta name=viewport content=width=device-width, initial-scale=1.0
+titleLâmpada Interativatitle
+
+style
+  root {
+    --bg-off #1f2f3a;
+    --bg-on #f6e27a;
+    --text-blue #1f2f3a;
+  }
+
+  body {
+    margin 0;
+    height 100vh;
+    background var(--bg-off);
+    display flex;
+    align-items center;
+    justify-content center;
+    transition background 0.6s ease;
+    font-family Arial, sans-serif;
+    overflow hidden;
+  }
+
+  .container {
+    text-align center;
+    position relative;
+  }
+
+  .hint {
+    color #fff;
+    margin-bottom 10px;
+    font-size 16px;
+    letter-spacing 1px;
+  }
+
+  .message {
+    position absolute;
+    width 260px;
+    left 50%;
+    transform translateX(-50%);
+    top 180px;
+    font-size 18px;
+    color var(--text-blue);
+    opacity 0;
+    transition opacity 0.6s ease;
+  }
+
+  svg {
+    width 140px;
+    max-width 40vw;
+  }
+
+  .cord {
+    cursor grab;
+    transition transform 0.6s cubic-bezier(.25,1.5,.5,1);
+    transform-origin top center;
+  }
+
+  .on {
+    background var(--bg-on);
+  }
+
+  .show-text {
+    opacity 1;
+  }
+style
+head
+
+body
+  div class=container
+    div class=hintpuxe a cordadiv
+
+    svg viewBox=0 0 120 220
+      !-- Lâmpada --
+      path d=M40 40 Q60 10 80 40 V80 Q60 100 40 80 Z
+            fill=none
+            stroke=#ddd
+            stroke-width=2
+
+      !-- Soquete --
+      rect x=50 y=80 width=20 height=10
+            fill=none
+            stroke=#ddd
+            stroke-width=2
+
+      !-- Corda --
+      line id=cord
+            class=cord
+            x1=60
+            y1=90
+            x2=60
+            y2=160
+            stroke=#ddd
+            stroke-width=2
+
+      !-- Puxador --
+      circle cx=60 cy=170 r=5 fill=#ddd
+    svg
+
+    div class=message id=message
+      quantas lâmpadas precisará para ficar claro que eu te quero
+    div
+  div
+
+script
+  const cord = document.getElementById(cord);
+  const body = document.body;
+  const message = document.getElementById(message);
+
+  let pulling = false;
+  let isOn = false;
+  let startY = 0;
+
+  function startPull(y) {
+    pulling = true;
+    startY = y;
+    cord.style.transition = none;
+  }
+
+  function movePull(y) {
+    if (!pulling) return;
+    const dist = Math.min(Math.max(y - startY, 0), 40);
+    cord.style.transform = `translateY(${dist}px)`;
+  }
+
+  function endPull() {
+    if (!pulling) return;
+    pulling = false;
+
+    isOn = !isOn;
+
+    body.classList.toggle(on, isOn);
+    message.classList.toggle(show-text, isOn);
+
+    cord.style.transition = transform 0.8s cubic-bezier(.25,1.6,.5,1);
+    cord.style.transform = translateY(0);
+  }
+
+   Mouse
+  cord.addEventListener(mousedown, e = startPull(e.clientY));
+  window.addEventListener(mousemove, e = movePull(e.clientY));
+  window.addEventListener(mouseup, endPull);
+
+   Touch (celular)
+  cord.addEventListener(touchstart, e = startPull(e.touches[0].clientY));
+  window.addEventListener(touchmove, e = movePull(e.touches[0].clientY));
+  window.addEventListener(touchend, endPull);
+script
+body
+html
